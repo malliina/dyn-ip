@@ -1,10 +1,10 @@
 object versions:
-  val app = "0.3.10"
+  val app = "0.3.11"
   val catsEffect = "3.7.1"
   val fs2 = "3.14.0"
-  val malliina = "6.18.0"
+  val malliina = "6.19.0"
   val munit = "1.3.6"
-  val scala = "3.9.0"
+  val scala = "3.10.1"
   val scalajavatime = "2.8.0"
   val scribe = "3.19.0"
   val sjavatime = "1.5.0"

@@ -45,5 +45,5 @@ jobs:
           sbt "Deb/packageBin;shutdown"
       - name: Deploy
         run: |
-          scp target/out/jvm/scala-3.9.0/dynip/dynip.deb server:/home/mle/dynip.deb
+          scp target/out/jvm/scala-3.10.1/dynip/dynip.deb server:/home/mle/dynip.deb
           ssh server 'sudo dpkg --force-confold -i /home/mle/dynip.deb'

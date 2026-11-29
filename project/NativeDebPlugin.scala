@@ -58,7 +58,8 @@ object NativeDebPlugin extends AutoPlugin:
       val artifact = (Debian / packageBin).value
       val destName = (Debian / name).value
       val ver = (Debian / version).value
-      val dest = target.value / s"$destName-v$ver-linux-aarch64.deb"
+      val arch = sys.props.get("os.arch").getOrElse("unknown")
+      val dest = target.value / s"$destName-v$ver-linux-$arch.deb"
       sbt.IO.copyFile(PluginCompat.toFile(artifact), dest)
       streams.value.log.info(s"Copied '$artifact' to '$dest'.")
       conv.toVirtualFile(dest.toPath)

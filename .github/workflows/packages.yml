@@ -35,13 +35,13 @@ jobs:
         run: |
           echo "Building ${{ env.BINARY }}..."
           sbt "show nativeConfig;dynipNative/NativeDebian/packageBin;shutdown"
-          cd target/out/native0.5/scala-3.9.0/dynip
+          cd target/out/native0.5/scala-3.10.1/dynip
           cp dynip ${{ env.BINARY }}
       - name: Release packages
         uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/v')
         with:
-          working_directory: target/out/native0.5/scala-3.9.0/dynip
+          working_directory: target/out/native0.5/scala-3.10.1/dynip
           files: |
             ${{ env.BINARY }}
             ${{ env.BINARY }}.deb
